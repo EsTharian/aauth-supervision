@@ -1,70 +1,69 @@
 %%%
-title = "AAuth Supervision"
+title = "AAuth Supervision 1.0 – draft 00"
 abbrev = "AAuth-Supervision"
-ipr = "trust200902"
-area = "Security"
-workgroup = "TBD"
+ipr = "none"
+workgroup = "OpenID AAuth"
+date = 2026-12-06T00:00:00Z
 keyword = ["agent", "supervision", "governance", "mission", "consent", "http", "identity"]
 category = "standard"
 
 [seriesInfo]
 status = "standard"
 name = "Internet-Draft"
-value = "draft-hardt-aauth-supervision-latest"
-stream = "IETF"
+value = "aauth-supervision-1_0"
 
 [[author]]
 initials = "D."
 surname = "Hardt"
 fullname = "Dick Hardt"
+role = "editor"
 organization = "Hellō"
   [author.address]
   email = "dick.hardt@gmail.com"
 
 %%%
 
-<reference anchor="I-D.hardt-oauth-aauth-protocol" target="https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol">
+<reference anchor="AAuth.Protocol" target="https://openid.net/specs/aauth-protocol-1_0.html">
   <front>
-    <title>AAuth Protocol</title>
-    <author initials="D." surname="Hardt" fullname="Dick Hardt">
+    <title>AAuth Protocol 1.0</title>
+    <author initials="D." surname="Hardt" fullname="Dick Hardt" role="editor">
       <organization>Hellō</organization>
     </author>
-    <date year="2026"/>
   </front>
 </reference>
 
-<reference anchor="I-D.hardt-httpbis-signature-key" target="https://datatracker.ietf.org/doc/draft-hardt-httpbis-signature-key">
+<reference anchor="OpenID.SignatureKeys" target="https://openid.net/specs/openid-signature-keys-1_0.html">
   <front>
-    <title>HTTP Signature Keys</title>
-    <author initials="D." surname="Hardt" fullname="Dick Hardt">
+    <title>OpenID Signature Keys 1.0</title>
+    <author initials="D." surname="Hardt" fullname="Dick Hardt" role="editor">
       <organization>Hellō</organization>
     </author>
     <author initials="T." surname="Meunier" fullname="Thibault Meunier">
       <organization>Cloudflare</organization>
     </author>
-    <date year="2026"/>
   </front>
 </reference>
 
-<reference anchor="I-D.hardt-aauth-r3" target="https://datatracker.ietf.org/doc/draft-hardt-aauth-r3">
+<reference anchor="AAuth.R3" target="https://openid.net/specs/aauth-r3-1_0.html">
   <front>
-    <title>AAuth Rich Resource Requests (R3)</title>
-    <author initials="D." surname="Hardt" fullname="Dick Hardt">
+    <title>AAuth Rich Resource Requests (R3) 1.0</title>
+    <author initials="D." surname="Hardt" fullname="Dick Hardt" role="editor">
       <organization>Hellō</organization>
     </author>
-    <date year="2026"/>
   </front>
 </reference>
 
 .# Abstract
 
-This document defines AAuth Supervision — the interface between a Person Server (PS) and a Supervision Server (SS) under the AAuth Protocol ([@!I-D.hardt-oauth-aauth-protocol]). The AAuth Protocol names a Supervisor that evaluates each act an agent asks its PS to authorize: the person by default, or a supervision server the PS consults on the person's behalf. This document specifies how a person connects a supervision server to their PS, how the PS puts each decision to it, how the server answers, and how the PS tells it what happened.
+This document defines AAuth Supervision — the interface between a Person Server (PS) and a Supervision Server (SS) under the AAuth Protocol ([@!AAuth.Protocol]). The AAuth Protocol names a Supervisor that evaluates each act an agent asks its PS to authorize: the person by default, or a supervision server the PS consults on the person's behalf. This document specifies how a person connects a supervision server to their PS, how the PS puts each decision to it, how the server answers, and how the PS tells it what happened.
 
 .# Discussion Venues
 
-*Note: This section is to be removed before publishing as an RFC.*
+[[ To be removed from the final specification ]]
 
-This document is part of the AAuth specification family. Source for this draft and an issue tracker can be found at https://github.com/dickhardt/AAuth.
+Discussion of this specification takes place in the OpenID Foundation AAuth Working Group, on the openid-specs-aauth mailing list (https://lists.openid.net/mailman/listinfo/openid-specs-aauth).
+
+Source for this draft and an issue tracker can be found at https://github.com/openid/aauth-supervision.
 
 {mainmatter}
 
@@ -74,7 +73,7 @@ This document is part of the AAuth specification family. Source for this draft a
 
 The AAuth Protocol concentrates the judgment about what an agent may do at the person server. The PS has the mission the person approved, the agent's justification for each request, the log of what the agent has done, and a channel to the person. It decides whether to issue a person token, whether to issue or federate an auth token, whether an agent may take an action no remote resource governs, and whether a mission proposal, update, or completion is acceptable.
 
-The protocol calls the party that makes those decisions the Supervisor, and says that it is the person by default, or a supervision server the PS delegates to ([@!I-D.hardt-oauth-aauth-protocol], Roles). A person with one agent and a handful of missions answers each question themselves. A person with many agents working around the clock cannot, and an organization that governs its members' agents by policy will not. Supervision is the layer where a standing policy, a rules engine, or a model applying the person's preferences answers on the person's behalf, and asks the person only when it cannot.
+The protocol calls the party that makes those decisions the Supervisor, and says that it is the person by default, or a supervision server the PS delegates to ([@!AAuth.Protocol], Roles). A person with one agent and a handful of missions answers each question themselves. A person with many agents working around the clock cannot, and an organization that governs its members' agents by policy will not. Supervision is the layer where a standing policy, a rules engine, or a model applying the person's preferences answers on the person's behalf, and asks the person only when it cannot.
 
 ## What This Document Defines
 
@@ -94,11 +93,11 @@ Revocation of missions, agents, and person tokens is at the PS, by the parties t
 
 # Conventions and Definitions
 
-{::boilerplate bcp14-tagged}
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 [@!RFC2119] [@!RFC8174] when, and only when, they appear in all capitals, as shown here.
 
 # Terminology
 
-Terms defined in [@!I-D.hardt-oauth-aauth-protocol] are used here with the same meaning. In particular: Agent, Agent Token, Person Server (PS), Person Token, Auth Token, Resource Token, Mission, Mission Log, Supervisor, Supervision, HTTP Sig, and Deferred Response.
+Terms defined in [@!AAuth.Protocol] are used here with the same meaning. In particular: Agent, Agent Token, Person Server (PS), Person Token, Auth Token, Resource Token, Mission, Mission Log, Supervisor, Supervision, HTTP Sig, and Deferred Response.
 
 This document additionally uses:
 
@@ -164,7 +163,7 @@ An SS publishes its metadata at `/.well-known/aauth-supervisor.json`:
 }
 ```
 
-- `issuer` (REQUIRED): The SS's HTTPS URL, conforming to the server identifier requirements of [@!I-D.hardt-oauth-aauth-protocol]. It is the `id` the SS signs with (#signed-decisions) and the value the person gives their PS to register it.
+- `issuer` (REQUIRED): The SS's HTTPS URL, conforming to the server identifier requirements of [@!AAuth.Protocol]. It is the `id` the SS signs with (#signed-decisions) and the value the person gives their PS to register it.
 - `name` (OPTIONAL): A display name the PS MAY show the person.
 - `connect_endpoint` (REQUIRED): URL where a PS connects a person (#connect).
 - `mission_endpoint` (REQUIRED): URL where a PS puts mission proposals, updates, and completions, and reports approvals and terminations (#mission-endpoint).
@@ -172,13 +171,13 @@ An SS publishes its metadata at `/.well-known/aauth-supervisor.json`:
 - `event_endpoint` (REQUIRED): URL where a PS reports what happened (#event-endpoint).
 - `jwks_uri` (OPTIONAL): URL of the SS's JSON Web Key Set. An SS that publishes one signs its decisions (#signed-decisions). An SS that does not is a plain JSON responder, and the PS's record of its decisions rests on the PS's word alone.
 
-The common metadata fields of [@!I-D.hardt-oauth-aauth-protocol] (`description`, `logo_uri`, `documentation_uri`, `tos_uri`, `policy_uri`) MAY be present. Endpoint URLs MUST be HTTPS and MUST be on the `issuer`'s origin or one the SS controls; a PS fetches the metadata and calls the endpoints under the egress rules of [@!I-D.hardt-httpbis-signature-key].
+The common metadata fields of [@!AAuth.Protocol] (`description`, `logo_uri`, `documentation_uri`, `tos_uri`, `policy_uri`) MAY be present. Endpoint URLs MUST be HTTPS and MUST be on the `issuer`'s origin or one the SS controls; a PS fetches the metadata and calls the endpoints under the egress rules of [@!OpenID.SignatureKeys].
 
 # Configuration and Routing {#routing}
 
 The person registers an SS at their PS by its `issuer`. How the PS takes that registration from the person is out of scope; it is a setting at the PS like any other.
 
-The PS consults exactly one SS for each agent: the agent's **deciding SS**. The person MAY name a default SS for all their agents and a different SS for particular agents. Every supervision request and every event concerning an agent goes to that agent's deciding SS and to no other (#why-routing-only). An agent with no deciding SS is supervised by the person, as [@!I-D.hardt-oauth-aauth-protocol] describes, and nothing in this document applies to it.
+The PS consults exactly one SS for each agent: the agent's **deciding SS**. The person MAY name a default SS for all their agents and a different SS for particular agents. Every supervision request and every event concerning an agent goes to that agent's deciding SS and to no other (#why-routing-only). An agent with no deciding SS is supervised by the person, as [@!AAuth.Protocol] describes, and nothing in this document applies to it.
 
 When the person changes an agent's deciding SS, the PS replays the agent's active state to the new SS (#replay) before it puts any new act to it.
 
@@ -188,7 +187,7 @@ An organization MAY configure routing at a PS for the people it governs, so that
 
 ## PS Authentication
 
-Every request from the PS to the SS is a signed POST or GET with an HTTP Sig ([@!I-D.hardt-oauth-aauth-protocol], HTTP Message Signatures Profile). The PS signs as a server, under the `jwks_uri` Signature-Key scheme ([@!I-D.hardt-httpbis-signature-key]), naming its `issuer` and its person server metadata document:
+Every request from the PS to the SS is a signed POST or GET with an HTTP Sig ([@!AAuth.Protocol], HTTP Message Signatures Profile). The PS signs as a server, under the `jwks_uri` Signature-Key scheme ([@!OpenID.SignatureKeys]), naming its `issuer` and its person server metadata document:
 
 ```http
 Signature-Key: sig=jwks_uri;id="https://ps.example";
@@ -206,7 +205,7 @@ Every request body is a JSON object carrying the following members, in addition 
 - `sdi` (REQUIRED on a supervision request): The supervision decision identifier, minted by the PS, unique within it (#sdi).
 - `id` (REQUIRED on an event and on a report): An identifier for the event, minted by the PS, unique within it. `(iss, id)` is the deduplication key, where `iss` is the PS's verified identity.
 - `iat` (REQUIRED): The time of the act at the PS, as seconds since the epoch. On a retried request it is unchanged; the signature's creation time is the time of delivery, not of the act.
-- `sub` (REQUIRED): The person, as the directed identifier the PS derives for this SS as audience, by the same rule it derives a `sub` for any resource ([@!I-D.hardt-oauth-aauth-protocol], Directed Identifiers). `(iss, sub)` names one person at one PS, and it is the value the PS connected (#connect).
+- `sub` (REQUIRED): The person, as the directed identifier the PS derives for this SS as audience, by the same rule it derives a `sub` for any resource ([@!AAuth.Protocol], Directed Identifiers). `(iss, sub)` names one person at one PS, and it is the value the PS connected (#connect).
 - `agent` (REQUIRED): The agent's identifier, `aauth:local@domain`, from the `iss` and `sub` of the agent token the agent presented.
 - `mission_s256` (OPTIONAL): The mission the act belongs to, when it names one.
 
@@ -246,12 +245,12 @@ Signature-Key: sig=jwks_uri;id="https://ps.example";
 ```
 
 - `action` (REQUIRED): `connect` or `disconnect`.
-- `tenant` (OPTIONAL): The person's tenant, per the `tenant` claim of [@!I-D.hardt-oauth-aauth-protocol], when the PS asserts one. An SS operated for an organization uses it to accept the PS for that organization's people without interaction.
+- `tenant` (OPTIONAL): The person's tenant, per the `tenant` claim of [@!AAuth.Protocol], when the PS asserts one. An SS operated for an organization uses it to accept the PS for that organization's people without interaction.
 
 The SS answers in one of three ways:
 
 - **Connected** (`200 OK`): The SS already accepts this PS for this `sub`, whether from configuration, from a tenant it trusts this PS for, or from an earlier connect. The PS proceeds.
-- **Interaction required** (`202 Accepted`): The SS returns a deferred response with `requirement=interaction`, a `url`, and a `code`, exactly as any server does under [@!I-D.hardt-oauth-aauth-protocol], Interaction Required. The PS directs the person to `{url}?code={code}`. The person confirms the PS at the SS, the code is consumed, and the PS polls `Location` with a signed GET until `200 OK`. The SS MAY complete the interaction over a channel it already has with the person, as the protocol allows the host of any interaction URL to do. This is the one place the SS interacts with the person, and it is setup, not supervision.
+- **Interaction required** (`202 Accepted`): The SS returns a deferred response with `requirement=interaction`, a `url`, and a `code`, exactly as any server does under [@!AAuth.Protocol], Interaction Required. The PS directs the person to `{url}?code={code}`. The person confirms the PS at the SS, the code is consumed, and the PS polls `Location` with a signed GET until `200 OK`. The SS MAY complete the interaction over a channel it already has with the person, as the protocol allows the host of any interaction URL to do. This is the one place the SS interacts with the person, and it is setup, not supervision.
 - **Refused** (`403 Forbidden`, `unsupported_iss`): The SS does not accept this PS. The PS tells the person.
 
 Once connected, the SS records `(iss, sub)` and accepts requests naming that pair. A later `connect` for a connected pair answers `200 OK`.
@@ -272,7 +271,7 @@ An SS answers a supervision request in one of four ways. Three are decisions: th
 A decision is a `200 OK` whose body is a JSON object with a `decision` member of:
 
 - `allow`: The PS proceeds with the act. The decision MAY narrow it, with members the endpoint defines: a `scope` narrower than requested, an `exp` earlier than the PS would otherwise issue, or for a mission proposal the refined mission (#ss-mission-proposal).
-- `deny`: The PS refuses the act. Except at the permission endpoint, it answers the agent `403` with `denied` ([@!I-D.hardt-oauth-aauth-protocol], Token Endpoint Error Codes and Mission Endpoint Errors). The decision MAY carry a `reason`, a Markdown string. The PS passes it to the agent unchanged as the `detail` of the `denied` error body, which is also Markdown ([@!I-D.hardt-oauth-aauth-protocol], Error Response Format), or as the `reason` of a `permission: denied` response (#ss-permission).
+- `deny`: The PS refuses the act. Except at the permission endpoint, it answers the agent `403` with `denied` ([@!AAuth.Protocol], Token Endpoint Error Codes and Mission Endpoint Errors). The decision MAY carry a `reason`, a Markdown string. The PS passes it to the agent unchanged as the `detail` of the `denied` error body, which is also Markdown ([@!AAuth.Protocol], Error Response Format), or as the `reason` of a `permission: denied` response (#ss-permission).
 - `ask`: The SS does not decide, and the PS puts the act to the person. The decision SHOULD carry a `summary`, a Markdown string the PS presents alongside the request; MAY carry a `recommendation` of `allow` or `deny`; for a mission proposal MAY carry a `proposed` refinement the PS presents for the person to confirm or edit (#ss-mission-proposal); and MAY carry `apply_options`, the reaches the SS offers the person for their answer (#apply). The PS reports what the person decided in a `decision.resolved` event (#event-decision-resolved).
 
 ```http
@@ -293,13 +292,13 @@ The SS applies whatever reach the person has given earlier answers (#apply). The
 
 ## Deferred Decisions {#deferred-decisions}
 
-An SS that cannot answer within the PS's wait returns a `202 Accepted` deferred response ([@!I-D.hardt-oauth-aauth-protocol], Deferred Responses) with `Location` and `Retry-After`. The PS polls the pending URL with a signed GET, signing under the same identity that made the request, and sends no body. The SS MUST verify that identity and MUST answer `unknown_pending` (#errors) to a poll from any other. The terminal response is the decision, and is signed when the SS signs (#signed-decisions).
+An SS that cannot answer within the PS's wait returns a `202 Accepted` deferred response ([@!AAuth.Protocol], Deferred Responses) with `Location` and `Retry-After`. The PS polls the pending URL with a signed GET, signing under the same identity that made the request, and sends no body. The SS MUST verify that identity and MUST answer `unknown_pending` (#errors) to a poll from any other. The terminal response is the decision, and is signed when the SS signs (#signed-decisions).
 
 The PS polls until it has a decision or until the agent's own pending request at the PS expires. When the agent's request expires while the PS is still polling, the act ends unanswered, and the PS reports `decision.resolved` with `answer` `abandoned` and `supervisor` `unavailable` (#event-decision-resolved). A decision the SS returns afterwards is discarded.
 
 ## Clarification {#ss-clarification}
 
-An SS that needs the agent to answer a question before it decides returns `202 Accepted` with `requirement=clarification` and a `clarification` body, exactly as [@!I-D.hardt-oauth-aauth-protocol], Clarification Required defines it, and with `"decision": "clarify"` in the body beside `"status": "pending"`, so the four responses read alike:
+An SS that needs the agent to answer a question before it decides returns `202 Accepted` with `requirement=clarification` and a `clarification` body, exactly as [@!AAuth.Protocol], Clarification Required defines it, and with `"decision": "clarify"` in the body beside `"status": "pending"`, so the four responses read alike:
 
 ```http
 HTTP/1.1 202 Accepted
@@ -353,11 +352,11 @@ The PS MUST verify the signature against the key set the SS's metadata names, an
 
 The PS records the exchange, the request as it signed it and the response as it received it, as the log entry for the decision. The response identifies its signer in itself, so the entry can be verified later without knowing which SS was configured at the time.
 
-> **Editor's Note:** [@!I-D.hardt-httpbis-signature-key] defines `Signature-Key` as a request header. Its use on a signed response, identifying the responder, is proposed in that document's issue tracker (issue 43) and this section depends on it.
+> **Editor's Note:** [@!OpenID.SignatureKeys] defines `Signature-Key` as a request header. Its use on a signed response, identifying the responder, is proposed in that document's issue tracker (issue 43) and this section depends on it.
 
 # Mission Endpoint {#mission-endpoint}
 
-The mission endpoint carries the mission itself changing. Its URL shape and `action` discriminator mirror the PS's own mission endpoint ([@!I-D.hardt-oauth-aauth-protocol], Mission), so the PS forwards what the agent sent it with the envelope added.
+The mission endpoint carries the mission itself changing. Its URL shape and `action` discriminator mirror the PS's own mission endpoint ([@!AAuth.Protocol], Mission), so the PS forwards what the agent sent it with the envelope added.
 
 | Request | Kind | Answer |
 |---|---|---|
@@ -465,7 +464,7 @@ The PS forwards the agent's completion proposal with `action: completion` and th
 
 ## Terminated {#ss-mission-terminated}
 
-When a mission ends for any reason, the PS reports it with `action: terminated` and a `reason` from the termination reasons of [@!I-D.hardt-oauth-aauth-protocol], Mission Management. The SS answers `201 Created` and MAY discard what it holds for the mission.
+When a mission ends for any reason, the PS reports it with `action: terminated` and a `reason` from the termination reasons of [@!AAuth.Protocol], Mission Management. The SS answers `201 Created` and MAY discard what it holds for the mission.
 
 # Decision Endpoint {#decision-endpoint}
 
@@ -512,7 +511,7 @@ An `allow` MAY carry `exp`, a time no later than which the issued token's `exp` 
 ```
 
 - `resource_token`, `presented_token` (REQUIRED): As the agent sent them. The resource token carries the resource, the scope it requires, and any budget or other requirement the resource attached.
-- `r3_document` (REQUIRED when the resource token carries `r3_uri`): The R3 document the PS fetched at `r3_uri` and verified against `r3_s256` ([@?I-D.hardt-aauth-r3], R3 Processing), base64url-encoded without padding: the R3 document for the request, or on a per-call challenge the per-call proposal. The SS cannot fetch it ([@?I-D.hardt-aauth-r3], R3 Document Access Restriction).
+- `r3_document` (REQUIRED when the resource token carries `r3_uri`): The R3 document the PS fetched at `r3_uri` and verified against `r3_s256` ([@?AAuth.R3], R3 Processing), base64url-encoded without padding: the R3 document for the request, or on a per-call challenge the per-call proposal. The SS cannot fetch it ([@?AAuth.R3], R3 Document Access Restriction).
 - `upstream_token`, `subagent_token` (OPTIONAL): As above.
 - `justification` (OPTIONAL): The agent's justification, as it sent it.
 
@@ -639,7 +638,7 @@ The PS's mission log is authoritative (#why-ps-authoritative). Replay is the PS 
 
 # Errors {#errors}
 
-Error responses use the format of [@!I-D.hardt-oauth-aauth-protocol], Error Response Format. A request whose signature does not verify is answered `401` with the `Signature-Error` header ([@!I-D.hardt-httpbis-signature-key]).
+Error responses use the format of [@!AAuth.Protocol], Error Response Format. A request whose signature does not verify is answered `401` with the `Signature-Error` header ([@!OpenID.SignatureKeys]).
 
 | Error | Status | Meaning | PS action |
 |---|---|---|---|
@@ -675,7 +674,7 @@ Over TLS to an origin the PS resolved from the person's registration, an unsigne
 
 ## Egress
 
-The person names the SS, and anyone can run one. A PS that posted to whatever endpoint an SS's metadata named could be induced to send signed requests to addresses it should not reach. The egress admission rules of [@!I-D.hardt-httpbis-signature-key] apply before the PS fetches the SS's metadata or calls an endpoint in it.
+The person names the SS, and anyone can run one. A PS that posted to whatever endpoint an SS's metadata named could be induced to send signed requests to addresses it should not reach. The egress admission rules of [@!OpenID.SignatureKeys] apply before the PS fetches the SS's metadata or calls an endpoint in it.
 
 # Privacy Considerations
 
@@ -699,35 +698,7 @@ This specification registers the following well-known URI per [@!RFC8615]:
 
 | URI Suffix | Change Controller | Reference |
 |---|---|---|
-| `aauth-supervisor.json` | IETF | This document, (#ss-metadata) |
-
-# Implementation Status
-
-*Note: This section is to be removed before publishing as an RFC.*
-
-Known implementations are listed at <https://github.com/openid/aauth/blob/main/resources.md#implementations>.
-
-# Document History
-
-*Note: This section is to be removed before publishing as an RFC.*
-
-- **-00**: Initial version. Supervisor metadata, connect, three endpoints, supervision decisions, events, replay, signed decisions.
-  - An `auth_token` supervision request carries the R3 document or per-call proposal the PS fetched and verified, as `r3_document`. Issue #256.
-  - A repeated supervision request under an answered `sdi` gets the same decision, signed for the repeated request, and the SS keeps the signed response it first gave as the record. A request under an answered `sdi` that differs from the one answered is rejected with `invalid_request`. Issue #258.
-  - The PS retries a supervision request until it gets a terminal response or the SS becomes unavailable for that decision. Issue #280.
-  - When the agent's request expires while the PS polls the SS, the act ends unanswered, and the PS reports `decision.resolved` with `answer` `abandoned` and `supervisor` `unavailable`. Issue #281.
-  - `revocation.received` `token_type` is `agent_token` or `resource_token`. Issue #283.
-  - A PS that cannot convey a narrowed `scope` or `exp` to the AS treats the `allow` as an `ask`. Issue #284.
-  - `interaction.requested` is sent for an interaction request of any `type`. Issue #285.
-  - Signed Decisions: the signature covers `signature-key`, as HTTP Signature Keys requires of a signed response that carries `Signature-Key`.
-  - A `deny` becomes the AAuth Protocol's `403` `denied` for a mission proposal, update, or completion and for a person token or auth token request, with the `reason` as the error's `detail`. A `deny` for an update leaves the mission active.
-  - Replay and Recovery: on a routing change the PS sends the new SS only what it holds authoritatively, `agent.bound`, each active mission's `action: approved`, and the issued events for outstanding tokens, and no longer replays log entries. The SS's own state, including its decisions, the person's `apply` choices, and what it learned from an R3 `result`, moves from SS to SS by a mechanism outside this document, and an SS SHOULD offer export and import. Issues #257, #282.
-  - A `deny`'s Markdown `reason` reaches the agent unchanged as the `detail` of the `denied` error, which the AAuth Protocol makes a Markdown string.
-  - Implementation Status points to the list of known implementations in the OpenID AAuth repository. Issue #265.
-
-# Acknowledgments
-
-TBD.
+| `aauth-supervisor.json` | OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net | This document, (#ss-metadata) |
 
 {backmatter}
 
@@ -764,3 +735,26 @@ An interaction request is not authorization. For `interaction` and `payment`, a 
 ## Why Routing, Not Fan-Out {#why-routing-only}
 
 Delivering the same act to two SSes raises which one decides and what the other is for. One deciding SS per agent answers the first, and a passive second supervisor is a PS configuration feature that adds nothing on the wire: an SS that only receives events already gets the same calls and answers `201`. It can be added without changing this document.
+
+# Acknowledgments
+
+TBD.
+
+# Notices
+
+Copyright (c) 2026 The OpenID Foundation.
+
+The OpenID Foundation (OIDF) grants to any Contributor, developer, implementer, or other interested party a non-exclusive, royalty free, worldwide copyright license to reproduce, prepare derivative works from, distribute, perform and display, this Implementers Draft, Final Specification, or Final Specification Incorporating Errata Corrections solely for the purposes of (i) developing specifications, and (ii) implementing Implementers Drafts, Final Specifications, and Final Specification Incorporating Errata Corrections based on such documents, provided that attribution be made to the OIDF as the source of the material, but that such attribution does not indicate an endorsement by the OIDF.
+
+The technology described in this specification was made available from contributions from various sources, including members of the OpenID Foundation and others. Although the OpenID Foundation has taken steps to help ensure that the technology is available for distribution, it takes no position regarding the validity or scope of any intellectual property or other rights that might be claimed to pertain to the implementation or use of the technology described in this specification or the extent to which any license under such rights might or might not be available; neither does it represent that it has made any independent effort to identify any such rights. The OpenID Foundation and the contributors to this specification make no (and hereby expressly disclaim any) warranties (express, implied, or otherwise), including implied warranties of merchantability, non-infringement, fitness for a particular purpose, or title, related to this specification, and the entire risk as to implementing this specification is assumed by the implementer. The OpenID Intellectual Property Rights policy (found at openid.net) requires contributors to offer a patent promise not to assert certain patent claims against other contributors and against implementers. OpenID invites any interested party to bring to its attention any copyrights, patents, patent applications, or other proprietary rights that may cover technology that may be required to practice this specification.
+
+# Document History
+
+[[ To be removed from the final specification ]]
+
+- -00
+  - Contributed to the OpenID Foundation AAuth Working Group as AAuth Supervision 1.0, from the draft-hardt-aauth-supervision editor's copy, which was not submitted to the IETF.
+  - Citations of the other AAuth drafts and of HTTP Signature Keys point at the OpenID Foundation specifications.
+  - The BCP 14 key words paragraph is written out; it rendered as literal `{::boilerplate bcp14-tagged}` markup.
+  - Removed Implementation Status. Known implementations are listed at https://github.com/openid/aauth/blob/main/resources.md#implementations.
+  - The OpenID Foundation AAuth Working Group is the change controller for the IANA registrations.

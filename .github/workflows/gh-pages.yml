@@ -49,7 +49,7 @@ jobs:
           cache: false
       
       - name: Install mmark
-        run: go install github.com/mmarkdown/mmark@latest
+        run: go install github.com/mmarkdown/mmark/v2@latest
 
       - name: Convert Markdown to RFC XML with MMark
         run: |

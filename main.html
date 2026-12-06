@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta content="Common,Latin" name="scripts">
 <meta content="initial-scale=1.0" name="viewport">
-<title>AAuth Supervision</title>
+<title>AAuth Supervision 1.0 – draft 00</title>
 <meta content="Dick Hardt" name="author">
 <meta content="
        This document defines AAuth Supervision — the interface between a Person Server (PS) and a Supervision Server (SS) under the AAuth Protocol ( ). The AAuth Protocol names a Supervisor that evaluates each act an agent asks its PS to authorize: the person by default, or a supervision server the PS consults on the person's behalf. This document specifies how a person connects a supervision server to their PS, how the PS puts each decision to it, how the server answers, and how the PS tells it what happened. 
@@ -17,7 +17,7 @@
 <meta content="consent" name="keyword">
 <meta content="http" name="keyword">
 <meta content="identity" name="keyword">
-<meta content="draft-hardt-aauth-supervision-latest" name="ietf.draft">
+<meta content="aauth-supervision-1_0" name="ietf.draft">
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.10.22
@@ -1227,13 +1227,13 @@ li > p:last-of-type:only-child {
 <body class="xml2rfc">
 <table class="ears">
 <thead><tr>
-<td class="left">Internet-Draft</td>
+<td class="left"></td>
 <td class="center">AAuth-Supervision</td>
 <td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Hardt</td>
-<td class="center">Expires 9 June 2027</td>
+<td class="center">Standards Track</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1241,80 +1241,34 @@ li > p:last-of-type:only-child {
 <div id="internal-metadata" class="document-information">
 <dl id="identifiers">
 <dt class="label-workgroup">Workgroup:</dt>
-<dd class="workgroup">TBD</dd>
-<dt class="label-internet-draft">Internet-Draft:</dt>
-<dd class="internet-draft">draft-hardt-aauth-supervision-latest</dd>
+<dd class="workgroup">OpenID AAuth</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
 <time datetime="2026-12-06" class="published">6 December 2026</time>
     </dd>
-<dt class="label-intended-status">Intended Status:</dt>
-<dd class="intended-status">Standards Track</dd>
-<dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-09">9 June 2027</time></dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
 <div class="author">
-      <div class="author-name">D. Hardt</div>
+      <div class="author-name">D. Hardt, <span class="editor">Ed.</span>
+</div>
 <div class="org">Hellō</div>
 </div>
 </dd>
 </dl>
 </div>
-<h1 id="title">AAuth Supervision</h1>
+<h1 id="title">AAuth Supervision 1.0 – draft 00</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
-<p id="section-abstract-1">This document defines AAuth Supervision — the interface between a Person Server (PS) and a Supervision Server (SS) under the AAuth Protocol (<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>). The AAuth Protocol names a Supervisor that evaluates each act an agent asks its PS to authorize: the person by default, or a supervision server the PS consults on the person's behalf. This document specifies how a person connects a supervision server to their PS, how the PS puts each decision to it, how the server answers, and how the PS tells it what happened.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-1">This document defines AAuth Supervision — the interface between a Person Server (PS) and a Supervision Server (SS) under the AAuth Protocol (<span>[<a href="#AAuth.Protocol" class="cite xref">AAuth.Protocol</a>]</span>). The AAuth Protocol names a Supervisor that evaluates each act an agent asks its PS to authorize: the person by default, or a supervision server the PS consults on the person's behalf. This document specifies how a person connects a supervision server to their PS, how the PS puts each decision to it, how the server answers, and how the PS tells it what happened.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 <section class="note" id="section-note.1">
       <h2 id="name-discussion-venues">
 <a href="#name-discussion-venues" class="section-name selfRef">Discussion Venues</a>
       </h2>
-<p id="section-note.1-1"><em>Note: This section is to be removed before publishing as an RFC.</em><a href="#section-note.1-1" class="pilcrow">¶</a></p>
-<p id="section-note.1-2">This document is part of the AAuth specification family. Source for this draft and an issue tracker can be found at <a href="https://github.com/dickhardt/AAuth">https://github.com/dickhardt/AAuth</a>.<a href="#section-note.1-2" class="pilcrow">¶</a></p>
+<p id="section-note.1-1">[[ To be removed from the final specification ]]<a href="#section-note.1-1" class="pilcrow">¶</a></p>
+<p id="section-note.1-2">Discussion of this specification takes place in the OpenID Foundation AAuth Working Group, on the openid-specs-aauth mailing list (<a href="https://lists.openid.net/mailman/listinfo/openid-specs-aauth">https://lists.openid.net/mailman/listinfo/openid-specs-aauth</a>).<a href="#section-note.1-2" class="pilcrow">¶</a></p>
+<p id="section-note.1-3">Source for this draft and an issue tracker can be found at <a href="https://github.com/openid/aauth-supervision">https://github.com/openid/aauth-supervision</a>.<a href="#section-note.1-3" class="pilcrow">¶</a></p>
 </section>
-<div id="status-of-memo">
-<section id="section-boilerplate.1">
-        <h2 id="name-status-of-this-memo">
-<a href="#name-status-of-this-memo" class="section-name selfRef">Status of This Memo</a>
-        </h2>
-<p id="section-boilerplate.1-1">
-        This Internet-Draft is submitted in full conformance with the
-        provisions of BCP 78 and BCP 79.<a href="#section-boilerplate.1-1" class="pilcrow">¶</a></p>
-<p id="section-boilerplate.1-2">
-        Internet-Drafts are working documents of the Internet Engineering Task
-        Force (IETF). Note that other groups may also distribute working
-        documents as Internet-Drafts. The list of current Internet-Drafts is
-        at <span><a href="https://datatracker.ietf.org/drafts/current/">https://datatracker.ietf.org/drafts/current/</a></span>.<a href="#section-boilerplate.1-2" class="pilcrow">¶</a></p>
-<p id="section-boilerplate.1-3">
-        Internet-Drafts are draft documents valid for a maximum of six months
-        and may be updated, replaced, or obsoleted by other documents at any
-        time. It is inappropriate to use Internet-Drafts as reference
-        material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
-<p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 9 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
-</section>
-</div>
-<div id="copyright">
-<section id="section-boilerplate.2">
-        <h2 id="name-copyright-notice">
-<a href="#name-copyright-notice" class="section-name selfRef">Copyright Notice</a>
-        </h2>
-<p id="section-boilerplate.2-1">
-            Copyright (c) 2026 IETF Trust and the persons identified as the
-            document authors. All rights reserved.<a href="#section-boilerplate.2-1" class="pilcrow">¶</a></p>
-<p id="section-boilerplate.2-2">
-            This document is subject to BCP 78 and the IETF Trust's Legal
-            Provisions Relating to IETF Documents
-            (<span><a href="https://trustee.ietf.org/license-info">https://trustee.ietf.org/license-info</a></span>) in effect on the date of
-            publication of this document. Please review these documents
-            carefully, as they describe your rights and restrictions with
-            respect to this document. Code Components extracted from this
-            document must include Revised BSD License text as described in
-            Section 4.e of the Trust Legal Provisions and are provided without
-            warranty as described in the Revised BSD License.<a href="#section-boilerplate.2-2" class="pilcrow">¶</a></p>
-</section>
-</div>
 <div id="toc">
 <section id="section-toc.1">
         <a href="#" onclick="scroll(0,0)" class="toplink">▲</a><h2 id="name-table-of-contents">
@@ -1484,56 +1438,56 @@ li > p:last-of-type:only-child {
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19">
-            <p id="section-toc.1-1.19.1"><a href="#section-19" class="auto internal xref">19</a>. <a href="#name-implementation-status" class="internal xref">Implementation Status</a></p>
+            <p id="section-toc.1-1.19.1"><a href="#section-19" class="auto internal xref">19</a>. <a href="#name-references" class="internal xref">References</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19.2.1">
+                <p id="section-toc.1-1.19.2.1.1"><a href="#section-19.1" class="auto internal xref">19.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19.2.2">
+                <p id="section-toc.1-1.19.2.2.1"><a href="#section-19.2" class="auto internal xref">19.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.20">
-            <p id="section-toc.1-1.20.1"><a href="#section-20" class="auto internal xref">20</a>. <a href="#name-document-history" class="internal xref">Document History</a></p>
+            <p id="section-toc.1-1.20.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-design-rationale" class="internal xref">Design Rationale</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.20.2.1">
+                <p id="section-toc.1-1.20.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-why-the-ps-never-decides" class="internal xref">Why the PS Never Decides</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.20.2.2">
+                <p id="section-toc.1-1.20.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-why-three-endpoints" class="internal xref">Why Three Endpoints</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.20.2.3">
+                <p id="section-toc.1-1.20.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-why-the-ps-is-authoritative" class="internal xref">Why the PS Is Authoritative</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.20.2.4">
+                <p id="section-toc.1-1.20.2.4.1"><a href="#appendix-A.4" class="auto internal xref">A.4</a>.  <a href="#name-why-the-ss-never-calls-the-" class="internal xref">Why the SS Never Calls the PS</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.20.2.5">
+                <p id="section-toc.1-1.20.2.5.1"><a href="#appendix-A.5" class="auto internal xref">A.5</a>.  <a href="#name-why-the-sdi-is-minted-by-th" class="internal xref">Why the <code>sdi</code> Is Minted by the PS</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.20.2.6">
+                <p id="section-toc.1-1.20.2.6.1"><a href="#appendix-A.6" class="auto internal xref">A.6</a>.  <a href="#name-why-decisions-are-signed-re" class="internal xref">Why Decisions Are Signed Responses, Not JWTs</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.20.2.7">
+                <p id="section-toc.1-1.20.2.7.1"><a href="#appendix-A.7" class="auto internal xref">A.7</a>.  <a href="#name-why-interaction-relay-is-an" class="internal xref">Why Interaction Relay Is an Event</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.20.2.8">
+                <p id="section-toc.1-1.20.2.8.1"><a href="#appendix-A.8" class="auto internal xref">A.8</a>.  <a href="#name-why-routing-not-fan-out" class="internal xref">Why Routing, Not Fan-Out</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.21">
-            <p id="section-toc.1-1.21.1"><a href="#section-21" class="auto internal xref">21</a>. <a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+            <p id="section-toc.1-1.21.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.22">
-            <p id="section-toc.1-1.22.1"><a href="#section-22" class="auto internal xref">22</a>. <a href="#name-references" class="internal xref">References</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.22.2.1">
-                <p id="section-toc.1-1.22.2.1.1"><a href="#section-22.1" class="auto internal xref">22.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.22.2.2">
-                <p id="section-toc.1-1.22.2.2.1"><a href="#section-22.2" class="auto internal xref">22.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
-</li>
-            </ul>
+            <p id="section-toc.1-1.22.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-notices" class="internal xref">Notices</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.23">
-            <p id="section-toc.1-1.23.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-design-rationale" class="internal xref">Design Rationale</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.23.2.1">
-                <p id="section-toc.1-1.23.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-why-the-ps-never-decides" class="internal xref">Why the PS Never Decides</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.23.2.2">
-                <p id="section-toc.1-1.23.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-why-three-endpoints" class="internal xref">Why Three Endpoints</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.23.2.3">
-                <p id="section-toc.1-1.23.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-why-the-ps-is-authoritative" class="internal xref">Why the PS Is Authoritative</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.23.2.4">
-                <p id="section-toc.1-1.23.2.4.1"><a href="#appendix-A.4" class="auto internal xref">A.4</a>.  <a href="#name-why-the-ss-never-calls-the-" class="internal xref">Why the SS Never Calls the PS</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.23.2.5">
-                <p id="section-toc.1-1.23.2.5.1"><a href="#appendix-A.5" class="auto internal xref">A.5</a>.  <a href="#name-why-the-sdi-is-minted-by-th" class="internal xref">Why the <code>sdi</code> Is Minted by the PS</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.23.2.6">
-                <p id="section-toc.1-1.23.2.6.1"><a href="#appendix-A.6" class="auto internal xref">A.6</a>.  <a href="#name-why-decisions-are-signed-re" class="internal xref">Why Decisions Are Signed Responses, Not JWTs</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.23.2.7">
-                <p id="section-toc.1-1.23.2.7.1"><a href="#appendix-A.7" class="auto internal xref">A.7</a>.  <a href="#name-why-interaction-relay-is-an" class="internal xref">Why Interaction Relay Is an Event</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.23.2.8">
-                <p id="section-toc.1-1.23.2.8.1"><a href="#appendix-A.8" class="auto internal xref">A.8</a>.  <a href="#name-why-routing-not-fan-out" class="internal xref">Why Routing, Not Fan-Out</a></p>
-</li>
-            </ul>
+            <p id="section-toc.1-1.23.1"><a href="#appendix-D" class="auto internal xref">Appendix D</a>.  <a href="#name-document-history" class="internal xref">Document History</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.24">
-            <p id="section-toc.1-1.24.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
+            <p id="section-toc.1-1.24.1"><a href="#appendix-E" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
 </li>
         </ul>
 </nav>
@@ -1550,7 +1504,7 @@ li > p:last-of-type:only-child {
 <a href="#section-1.1" class="section-number selfRef">1.1. </a><a href="#name-the-supervisor" class="section-name selfRef">The Supervisor</a>
         </h3>
 <p id="section-1.1-1">The AAuth Protocol concentrates the judgment about what an agent may do at the person server. The PS has the mission the person approved, the agent's justification for each request, the log of what the agent has done, and a channel to the person. It decides whether to issue a person token, whether to issue or federate an auth token, whether an agent may take an action no remote resource governs, and whether a mission proposal, update, or completion is acceptable.<a href="#section-1.1-1" class="pilcrow">¶</a></p>
-<p id="section-1.1-2">The protocol calls the party that makes those decisions the Supervisor, and says that it is the person by default, or a supervision server the PS delegates to (<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>, Roles). A person with one agent and a handful of missions answers each question themselves. A person with many agents working around the clock cannot, and an organization that governs its members' agents by policy will not. Supervision is the layer where a standing policy, a rules engine, or a model applying the person's preferences answers on the person's behalf, and asks the person only when it cannot.<a href="#section-1.1-2" class="pilcrow">¶</a></p>
+<p id="section-1.1-2">The protocol calls the party that makes those decisions the Supervisor, and says that it is the person by default, or a supervision server the PS delegates to (<span>[<a href="#AAuth.Protocol" class="cite xref">AAuth.Protocol</a>]</span>, Roles). A person with one agent and a handful of missions answers each question themselves. A person with many agents working around the clock cannot, and an organization that governs its members' agents by policy will not. Supervision is the layer where a standing policy, a rules engine, or a model applying the person's preferences answers on the person's behalf, and asks the person only when it cannot.<a href="#section-1.1-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="what-this-document-defines">
@@ -1594,7 +1548,7 @@ li > p:last-of-type:only-child {
       <h2 id="name-conventions-and-definitions">
 <a href="#section-2" class="section-number selfRef">2. </a><a href="#name-conventions-and-definitions" class="section-name selfRef">Conventions and Definitions</a>
       </h2>
-<p id="section-2-1">{::boilerplate bcp14-tagged}<a href="#section-2-1" class="pilcrow">¶</a></p>
+<p id="section-2-1">The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="terminology">
@@ -1602,7 +1556,7 @@ li > p:last-of-type:only-child {
       <h2 id="name-terminology">
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-terminology" class="section-name selfRef">Terminology</a>
       </h2>
-<p id="section-3-1">Terms defined in <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> are used here with the same meaning. In particular: Agent, Agent Token, Person Server (PS), Person Token, Auth Token, Resource Token, Mission, Mission Log, Supervisor, Supervision, HTTP Sig, and Deferred Response.<a href="#section-3-1" class="pilcrow">¶</a></p>
+<p id="section-3-1">Terms defined in <span>[<a href="#AAuth.Protocol" class="cite xref">AAuth.Protocol</a>]</span> are used here with the same meaning. In particular: Agent, Agent Token, Person Server (PS), Person Token, Auth Token, Resource Token, Mission, Mission Log, Supervisor, Supervision, HTTP Sig, and Deferred Response.<a href="#section-3-1" class="pilcrow">¶</a></p>
 <p id="section-3-2">This document additionally uses:<a href="#section-3-2" class="pilcrow">¶</a></p>
 <ul class="compact">
 <li class="compact" id="section-3-3.1">
@@ -1716,7 +1670,7 @@ li > p:last-of-type:only-child {
 </div>
 <ul class="compact">
 <li class="compact" id="section-5-3.1">
-          <code>issuer</code> (REQUIRED): The SS's HTTPS URL, conforming to the server identifier requirements of <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>. It is the <code>id</code> the SS signs with <a href="#signed-decisions" class="auto internal xref">Section 9.4</a> and the value the person gives their PS to register it.<a href="#section-5-3.1" class="pilcrow">¶</a>
+          <code>issuer</code> (REQUIRED): The SS's HTTPS URL, conforming to the server identifier requirements of <span>[<a href="#AAuth.Protocol" class="cite xref">AAuth.Protocol</a>]</span>. It is the <code>id</code> the SS signs with <a href="#signed-decisions" class="auto internal xref">Section 9.4</a> and the value the person gives their PS to register it.<a href="#section-5-3.1" class="pilcrow">¶</a>
 </li>
         <li class="compact" id="section-5-3.2">
           <code>name</code> (OPTIONAL): A display name the PS MAY show the person.<a href="#section-5-3.2" class="pilcrow">¶</a>
@@ -1737,7 +1691,7 @@ li > p:last-of-type:only-child {
           <code>jwks_uri</code> (OPTIONAL): URL of the SS's JSON Web Key Set. An SS that publishes one signs its decisions <a href="#signed-decisions" class="auto internal xref">Section 9.4</a>. An SS that does not is a plain JSON responder, and the PS's record of its decisions rests on the PS's word alone.<a href="#section-5-3.7" class="pilcrow">¶</a>
 </li>
       </ul>
-<p id="section-5-4">The common metadata fields of <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> (<code>description</code>, <code>logo_uri</code>, <code>documentation_uri</code>, <code>tos_uri</code>, <code>policy_uri</code>) MAY be present. Endpoint URLs MUST be HTTPS and MUST be on the <code>issuer</code>'s origin or one the SS controls; a PS fetches the metadata and calls the endpoints under the egress rules of <span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>.<a href="#section-5-4" class="pilcrow">¶</a></p>
+<p id="section-5-4">The common metadata fields of <span>[<a href="#AAuth.Protocol" class="cite xref">AAuth.Protocol</a>]</span> (<code>description</code>, <code>logo_uri</code>, <code>documentation_uri</code>, <code>tos_uri</code>, <code>policy_uri</code>) MAY be present. Endpoint URLs MUST be HTTPS and MUST be on the <code>issuer</code>'s origin or one the SS controls; a PS fetches the metadata and calls the endpoints under the egress rules of <span>[<a href="#OpenID.SignatureKeys" class="cite xref">OpenID.SignatureKeys</a>]</span>.<a href="#section-5-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="routing">
@@ -1746,7 +1700,7 @@ li > p:last-of-type:only-child {
 <a href="#section-6" class="section-number selfRef">6. </a><a href="#name-configuration-and-routing" class="section-name selfRef">Configuration and Routing</a>
       </h2>
 <p id="section-6-1">The person registers an SS at their PS by its <code>issuer</code>. How the PS takes that registration from the person is out of scope; it is a setting at the PS like any other.<a href="#section-6-1" class="pilcrow">¶</a></p>
-<p id="section-6-2">The PS consults exactly one SS for each agent: the agent's <strong>deciding SS</strong>. The person MAY name a default SS for all their agents and a different SS for particular agents. Every supervision request and every event concerning an agent goes to that agent's deciding SS and to no other <a href="#why-routing-only" class="auto internal xref">Appendix A.8</a>. An agent with no deciding SS is supervised by the person, as <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> describes, and nothing in this document applies to it.<a href="#section-6-2" class="pilcrow">¶</a></p>
+<p id="section-6-2">The PS consults exactly one SS for each agent: the agent's <strong>deciding SS</strong>. The person MAY name a default SS for all their agents and a different SS for particular agents. Every supervision request and every event concerning an agent goes to that agent's deciding SS and to no other <a href="#why-routing-only" class="auto internal xref">Appendix A.8</a>. An agent with no deciding SS is supervised by the person, as <span>[<a href="#AAuth.Protocol" class="cite xref">AAuth.Protocol</a>]</span> describes, and nothing in this document applies to it.<a href="#section-6-2" class="pilcrow">¶</a></p>
 <p id="section-6-3">When the person changes an agent's deciding SS, the PS replays the agent's active state to the new SS <a href="#replay" class="auto internal xref">Section 14</a> before it puts any new act to it.<a href="#section-6-3" class="pilcrow">¶</a></p>
 <p id="section-6-4">An organization MAY configure routing at a PS for the people it governs, so that their agents are decided by an SS the organization operates. That is a configuration at the PS and a policy at the SS, and is not otherwise treated here.<a href="#section-6-4" class="pilcrow">¶</a></p>
 </section>
@@ -1761,7 +1715,7 @@ li > p:last-of-type:only-child {
         <h3 id="name-ps-authentication">
 <a href="#section-7.1" class="section-number selfRef">7.1. </a><a href="#name-ps-authentication" class="section-name selfRef">PS Authentication</a>
         </h3>
-<p id="section-7.1-1">Every request from the PS to the SS is a signed POST or GET with an HTTP Sig (<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>, HTTP Message Signatures Profile). The PS signs as a server, under the <code>jwks_uri</code> Signature-Key scheme (<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>), naming its <code>issuer</code> and its person server metadata document:<a href="#section-7.1-1" class="pilcrow">¶</a></p>
+<p id="section-7.1-1">Every request from the PS to the SS is a signed POST or GET with an HTTP Sig (<span>[<a href="#AAuth.Protocol" class="cite xref">AAuth.Protocol</a>]</span>, HTTP Message Signatures Profile). The PS signs as a server, under the <code>jwks_uri</code> Signature-Key scheme (<span>[<a href="#OpenID.SignatureKeys" class="cite xref">OpenID.SignatureKeys</a>]</span>), naming its <code>issuer</code> and its person server metadata document:<a href="#section-7.1-1" class="pilcrow">¶</a></p>
 <div class="lang-http sourcecode" id="section-7.1-2">
 <pre>Signature-Key: sig=jwks_uri;id="https://ps.example";
     dwk="aauth-person.json";kid="key-1"
@@ -1788,7 +1742,7 @@ li > p:last-of-type:only-child {
             <code>iat</code> (REQUIRED): The time of the act at the PS, as seconds since the epoch. On a retried request it is unchanged; the signature's creation time is the time of delivery, not of the act.<a href="#section-7.2-2.3" class="pilcrow">¶</a>
 </li>
           <li class="compact" id="section-7.2-2.4">
-            <code>sub</code> (REQUIRED): The person, as the directed identifier the PS derives for this SS as audience, by the same rule it derives a <code>sub</code> for any resource (<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>, Directed Identifiers). <code>(iss, sub)</code> names one person at one PS, and it is the value the PS connected <a href="#connect" class="auto internal xref">Section 8</a>.<a href="#section-7.2-2.4" class="pilcrow">¶</a>
+            <code>sub</code> (REQUIRED): The person, as the directed identifier the PS derives for this SS as audience, by the same rule it derives a <code>sub</code> for any resource (<span>[<a href="#AAuth.Protocol" class="cite xref">AAuth.Protocol</a>]</span>, Directed Identifiers). <code>(iss, sub)</code> names one person at one PS, and it is the value the PS connected <a href="#connect" class="auto internal xref">Section 8</a>.<a href="#section-7.2-2.4" class="pilcrow">¶</a>
 </li>
           <li class="compact" id="section-7.2-2.5">
             <code>agent</code> (REQUIRED): The agent's identifier, <code>aauth:local@domain</code>, from the <code>iss</code> and <code>sub</code> of the agent token the agent presented.<a href="#section-7.2-2.5" class="pilcrow">¶</a>
@@ -1848,7 +1802,7 @@ Signature-Key: sig=jwks_uri;id="https://ps.example";
           <code>action</code> (REQUIRED): <code>connect</code> or <code>disconnect</code>.<a href="#section-8-4.1" class="pilcrow">¶</a>
 </li>
         <li class="compact" id="section-8-4.2">
-          <code>tenant</code> (OPTIONAL): The person's tenant, per the <code>tenant</code> claim of <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>, when the PS asserts one. An SS operated for an organization uses it to accept the PS for that organization's people without interaction.<a href="#section-8-4.2" class="pilcrow">¶</a>
+          <code>tenant</code> (OPTIONAL): The person's tenant, per the <code>tenant</code> claim of <span>[<a href="#AAuth.Protocol" class="cite xref">AAuth.Protocol</a>]</span>, when the PS asserts one. An SS operated for an organization uses it to accept the PS for that organization's people without interaction.<a href="#section-8-4.2" class="pilcrow">¶</a>
 </li>
       </ul>
 <p id="section-8-5">The SS answers in one of three ways:<a href="#section-8-5" class="pilcrow">¶</a></p>
@@ -1857,7 +1811,7 @@ Signature-Key: sig=jwks_uri;id="https://ps.example";
           <strong>Connected</strong> (<code>200 OK</code>): The SS already accepts this PS for this <code>sub</code>, whether from configuration, from a tenant it trusts this PS for, or from an earlier connect. The PS proceeds.<a href="#section-8-6.1" class="pilcrow">¶</a>
 </li>
         <li class="compact" id="section-8-6.2">
-          <strong>Interaction required</strong> (<code>202 Accepted</code>): The SS returns a deferred response with <code>requirement=interaction</code>, a <code>url</code>, and a <code>code</code>, exactly as any server does under <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>, Interaction Required. The PS directs the person to <code>{url}?code={code}</code>. The person confirms the PS at the SS, the code is consumed, and the PS polls <code>Location</code> with a signed GET until <code>200 OK</code>. The SS MAY complete the interaction over a channel it already has with the person, as the protocol allows the host of any interaction URL to do. This is the one place the SS interacts with the person, and it is setup, not supervision.<a href="#section-8-6.2" class="pilcrow">¶</a>
+          <strong>Interaction required</strong> (<code>202 Accepted</code>): The SS returns a deferred response with <code>requirement=interaction</code>, a <code>url</code>, and a <code>code</code>, exactly as any server does under <span>[<a href="#AAuth.Protocol" class="cite xref">AAuth.Protocol</a>]</span>, Interaction Required. The PS directs the person to <code>{url}?code={code}</code>. The person confirms the PS at the SS, the code is consumed, and the PS polls <code>Location</code> with a signed GET until <code>200 OK</code>. The SS MAY complete the interaction over a channel it already has with the person, as the protocol allows the host of any interaction URL to do. This is the one place the SS interacts with the person, and it is setup, not supervision.<a href="#section-8-6.2" class="pilcrow">¶</a>
 </li>
         <li class="compact" id="section-8-6.3">
           <strong>Refused</strong> (<code>403 Forbidden</code>, <code>unsupported_iss</code>): The SS does not accept this PS. The PS tells the person.<a href="#section-8-6.3" class="pilcrow">¶</a>
@@ -1934,7 +1888,7 @@ Signature-Key: sig=jwks_uri;id="https://ps.example";
           <code>allow</code>: The PS proceeds with the act. The decision MAY narrow it, with members the endpoint defines: a <code>scope</code> narrower than requested, an <code>exp</code> earlier than the PS would otherwise issue, or for a mission proposal the refined mission <a href="#ss-mission-proposal" class="auto internal xref">Section 10.1</a>.<a href="#section-9-4.1" class="pilcrow">¶</a>
 </li>
         <li class="compact" id="section-9-4.2">
-          <code>deny</code>: The PS refuses the act. Except at the permission endpoint, it answers the agent <code>403</code> with <code>denied</code> (<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>, Token Endpoint Error Codes and Mission Endpoint Errors). The decision MAY carry a <code>reason</code>, a Markdown string. The PS passes it to the agent unchanged as the <code>detail</code> of the <code>denied</code> error body, which is also Markdown (<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>, Error Response Format), or as the <code>reason</code> of a <code>permission: denied</code> response <a href="#ss-permission" class="auto internal xref">Section 11.3</a>.<a href="#section-9-4.2" class="pilcrow">¶</a>
+          <code>deny</code>: The PS refuses the act. Except at the permission endpoint, it answers the agent <code>403</code> with <code>denied</code> (<span>[<a href="#AAuth.Protocol" class="cite xref">AAuth.Protocol</a>]</span>, Token Endpoint Error Codes and Mission Endpoint Errors). The decision MAY carry a <code>reason</code>, a Markdown string. The PS passes it to the agent unchanged as the <code>detail</code> of the <code>denied</code> error body, which is also Markdown (<span>[<a href="#AAuth.Protocol" class="cite xref">AAuth.Protocol</a>]</span>, Error Response Format), or as the <code>reason</code> of a <code>permission: denied</code> response <a href="#ss-permission" class="auto internal xref">Section 11.3</a>.<a href="#section-9-4.2" class="pilcrow">¶</a>
 </li>
         <li class="compact" id="section-9-4.3">
           <code>ask</code>: The SS does not decide, and the PS puts the act to the person. The decision SHOULD carry a <code>summary</code>, a Markdown string the PS presents alongside the request; MAY carry a <code>recommendation</code> of <code>allow</code> or <code>deny</code>; for a mission proposal MAY carry a <code>proposed</code> refinement the PS presents for the person to confirm or edit <a href="#ss-mission-proposal" class="auto internal xref">Section 10.1</a>; and MAY carry <code>apply_options</code>, the reaches the SS offers the person for their answer <a href="#apply" class="auto internal xref">Section 12.2</a>. The PS reports what the person decided in a <code>decision.resolved</code> event <a href="#event-decision-resolved" class="auto internal xref">Section 12.1</a>.<a href="#section-9-4.3" class="pilcrow">¶</a>
@@ -1959,7 +1913,7 @@ Content-Type: application/json
         <h3 id="name-deferred-decisions">
 <a href="#section-9.1" class="section-number selfRef">9.1. </a><a href="#name-deferred-decisions" class="section-name selfRef">Deferred Decisions</a>
         </h3>
-<p id="section-9.1-1">An SS that cannot answer within the PS's wait returns a <code>202 Accepted</code> deferred response (<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>, Deferred Responses) with <code>Location</code> and <code>Retry-After</code>. The PS polls the pending URL with a signed GET, signing under the same identity that made the request, and sends no body. The SS MUST verify that identity and MUST answer <code>unknown_pending</code> <a href="#errors" class="auto internal xref">Section 15</a> to a poll from any other. The terminal response is the decision, and is signed when the SS signs <a href="#signed-decisions" class="auto internal xref">Section 9.4</a>.<a href="#section-9.1-1" class="pilcrow">¶</a></p>
+<p id="section-9.1-1">An SS that cannot answer within the PS's wait returns a <code>202 Accepted</code> deferred response (<span>[<a href="#AAuth.Protocol" class="cite xref">AAuth.Protocol</a>]</span>, Deferred Responses) with <code>Location</code> and <code>Retry-After</code>. The PS polls the pending URL with a signed GET, signing under the same identity that made the request, and sends no body. The SS MUST verify that identity and MUST answer <code>unknown_pending</code> <a href="#errors" class="auto internal xref">Section 15</a> to a poll from any other. The terminal response is the decision, and is signed when the SS signs <a href="#signed-decisions" class="auto internal xref">Section 9.4</a>.<a href="#section-9.1-1" class="pilcrow">¶</a></p>
 <p id="section-9.1-2">The PS polls until it has a decision or until the agent's own pending request at the PS expires. When the agent's request expires while the PS is still polling, the act ends unanswered, and the PS reports <code>decision.resolved</code> with <code>answer</code> <code>abandoned</code> and <code>supervisor</code> <code>unavailable</code> <a href="#event-decision-resolved" class="auto internal xref">Section 12.1</a>. A decision the SS returns afterwards is discarded.<a href="#section-9.1-2" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -1968,7 +1922,7 @@ Content-Type: application/json
         <h3 id="name-clarification">
 <a href="#section-9.2" class="section-number selfRef">9.2. </a><a href="#name-clarification" class="section-name selfRef">Clarification</a>
         </h3>
-<p id="section-9.2-1">An SS that needs the agent to answer a question before it decides returns <code>202 Accepted</code> with <code>requirement=clarification</code> and a <code>clarification</code> body, exactly as <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>, Clarification Required defines it, and with <code>"decision": "clarify"</code> in the body beside <code>"status": "pending"</code>, so the four responses read alike:<a href="#section-9.2-1" class="pilcrow">¶</a></p>
+<p id="section-9.2-1">An SS that needs the agent to answer a question before it decides returns <code>202 Accepted</code> with <code>requirement=clarification</code> and a <code>clarification</code> body, exactly as <span>[<a href="#AAuth.Protocol" class="cite xref">AAuth.Protocol</a>]</span>, Clarification Required defines it, and with <code>"decision": "clarify"</code> in the body beside <code>"status": "pending"</code>, so the four responses read alike:<a href="#section-9.2-1" class="pilcrow">¶</a></p>
 <div class="lang-http sourcecode" id="section-9.2-2">
 <pre>HTTP/1.1 202 Accepted
 Location: /pending/q7x2
@@ -2026,7 +1980,7 @@ Signature: sig=:...:
 <p id="section-9.4-4">The PS MUST verify the signature against the key set the SS's metadata names, and MUST verify that the <code>id</code> in the response's <code>Signature-Key</code> is the <code>issuer</code> of the SS it called. A signed response that fails either check is treated as <code>server_error</code>. An unsigned terminal response from an SS that publishes a <code>jwks_uri</code> is likewise treated as <code>server_error</code>.<a href="#section-9.4-4" class="pilcrow">¶</a></p>
 <p id="section-9.4-5">The PS records the exchange, the request as it signed it and the response as it received it, as the log entry for the decision. The response identifies its signer in itself, so the entry can be verified later without knowing which SS was configured at the time.<a href="#section-9.4-5" class="pilcrow">¶</a></p>
 <blockquote id="section-9.4-6">
-          <p id="section-9.4-6.1"><strong>Editor's Note:</strong> <span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span> defines <code>Signature-Key</code> as a request header. Its use on a signed response, identifying the responder, is proposed in that document's issue tracker (issue 43) and this section depends on it.<a href="#section-9.4-6.1" class="pilcrow">¶</a></p>
+          <p id="section-9.4-6.1"><strong>Editor's Note:</strong> <span>[<a href="#OpenID.SignatureKeys" class="cite xref">OpenID.SignatureKeys</a>]</span> defines <code>Signature-Key</code> as a request header. Its use on a signed response, identifying the responder, is proposed in that document's issue tracker (issue 43) and this section depends on it.<a href="#section-9.4-6.1" class="pilcrow">¶</a></p>
 </blockquote>
 </section>
 </div>
@@ -2037,7 +1991,7 @@ Signature: sig=:...:
       <h2 id="name-mission-endpoint">
 <a href="#section-10" class="section-number selfRef">10. </a><a href="#name-mission-endpoint" class="section-name selfRef">Mission Endpoint</a>
       </h2>
-<p id="section-10-1">The mission endpoint carries the mission itself changing. Its URL shape and <code>action</code> discriminator mirror the PS's own mission endpoint (<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>, Mission), so the PS forwards what the agent sent it with the envelope added.<a href="#section-10-1" class="pilcrow">¶</a></p>
+<p id="section-10-1">The mission endpoint carries the mission itself changing. Its URL shape and <code>action</code> discriminator mirror the PS's own mission endpoint (<span>[<a href="#AAuth.Protocol" class="cite xref">AAuth.Protocol</a>]</span>, Mission), so the PS forwards what the agent sent it with the envelope added.<a href="#section-10-1" class="pilcrow">¶</a></p>
 <table class="center" id="table-3">
         <caption><a href="#table-3" class="selfRef">Table 3</a></caption>
 <thead>
@@ -2220,7 +2174,7 @@ Signature-Key: sig=jwks_uri;id="https://ps.example";
         <h3 id="name-terminated">
 <a href="#section-10.5" class="section-number selfRef">10.5. </a><a href="#name-terminated" class="section-name selfRef">Terminated</a>
         </h3>
-<p id="section-10.5-1">When a mission ends for any reason, the PS reports it with <code>action: terminated</code> and a <code>reason</code> from the termination reasons of <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>, Mission Management. The SS answers <code>201 Created</code> and MAY discard what it holds for the mission.<a href="#section-10.5-1" class="pilcrow">¶</a></p>
+<p id="section-10.5-1">When a mission ends for any reason, the PS reports it with <code>action: terminated</code> and a <code>reason</code> from the termination reasons of <span>[<a href="#AAuth.Protocol" class="cite xref">AAuth.Protocol</a>]</span>, Mission Management. The SS answers <code>201 Created</code> and MAY discard what it holds for the mission.<a href="#section-10.5-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -2292,7 +2246,7 @@ Signature-Key: sig=jwks_uri;id="https://ps.example";
             <code>resource_token</code>, <code>presented_token</code> (REQUIRED): As the agent sent them. The resource token carries the resource, the scope it requires, and any budget or other requirement the resource attached.<a href="#section-11.2-2.1" class="pilcrow">¶</a>
 </li>
           <li class="compact" id="section-11.2-2.2">
-            <code>r3_document</code> (REQUIRED when the resource token carries <code>r3_uri</code>): The R3 document the PS fetched at <code>r3_uri</code> and verified against <code>r3_s256</code> (<span>[<a href="#I-D.hardt-aauth-r3" class="cite xref">I-D.hardt-aauth-r3</a>]</span>, R3 Processing), base64url-encoded without padding: the R3 document for the request, or on a per-call challenge the per-call proposal. The SS cannot fetch it (<span>[<a href="#I-D.hardt-aauth-r3" class="cite xref">I-D.hardt-aauth-r3</a>]</span>, R3 Document Access Restriction).<a href="#section-11.2-2.2" class="pilcrow">¶</a>
+            <code>r3_document</code> (REQUIRED when the resource token carries <code>r3_uri</code>): The R3 document the PS fetched at <code>r3_uri</code> and verified against <code>r3_s256</code> (<span>[<a href="#AAuth.R3" class="cite xref">AAuth.R3</a>]</span>, R3 Processing), base64url-encoded without padding: the R3 document for the request, or on a per-call challenge the per-call proposal. The SS cannot fetch it (<span>[<a href="#AAuth.R3" class="cite xref">AAuth.R3</a>]</span>, R3 Document Access Restriction).<a href="#section-11.2-2.2" class="pilcrow">¶</a>
 </li>
           <li class="compact" id="section-11.2-2.3">
             <code>upstream_token</code>, <code>subagent_token</code> (OPTIONAL): As above.<a href="#section-11.2-2.3" class="pilcrow">¶</a>
@@ -2537,7 +2491,7 @@ Signature-Key: sig=jwks_uri;id="https://ps.example";
       <h2 id="name-errors">
 <a href="#section-15" class="section-number selfRef">15. </a><a href="#name-errors" class="section-name selfRef">Errors</a>
       </h2>
-<p id="section-15-1">Error responses use the format of <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>, Error Response Format. A request whose signature does not verify is answered <code>401</code> with the <code>Signature-Error</code> header (<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>).<a href="#section-15-1" class="pilcrow">¶</a></p>
+<p id="section-15-1">Error responses use the format of <span>[<a href="#AAuth.Protocol" class="cite xref">AAuth.Protocol</a>]</span>, Error Response Format. A request whose signature does not verify is answered <code>401</code> with the <code>Signature-Error</code> header (<span>[<a href="#OpenID.SignatureKeys" class="cite xref">OpenID.SignatureKeys</a>]</span>).<a href="#section-15-1" class="pilcrow">¶</a></p>
 <table class="center" id="table-5">
         <caption><a href="#table-5" class="selfRef">Table 5</a></caption>
 <thead>
@@ -2658,7 +2612,7 @@ Signature-Key: sig=jwks_uri;id="https://ps.example";
         <h3 id="name-egress">
 <a href="#section-16.5" class="section-number selfRef">16.5. </a><a href="#name-egress" class="section-name selfRef">Egress</a>
         </h3>
-<p id="section-16.5-1">The person names the SS, and anyone can run one. A PS that posted to whatever endpoint an SS's metadata named could be induced to send signed requests to addresses it should not reach. The egress admission rules of <span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span> apply before the PS fetches the SS's metadata or calls an endpoint in it.<a href="#section-16.5-1" class="pilcrow">¶</a></p>
+<p id="section-16.5-1">The person names the SS, and anyone can run one. A PS that posted to whatever endpoint an SS's metadata named could be induced to send signed requests to addresses it should not reach. The egress admission rules of <span>[<a href="#OpenID.SignatureKeys" class="cite xref">OpenID.SignatureKeys</a>]</span> apply before the PS fetches the SS's metadata or calls an endpoint in it.<a href="#section-16.5-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -2719,7 +2673,7 @@ Signature-Key: sig=jwks_uri;id="https://ps.example";
               <td class="text-left" rowspan="1" colspan="1">
                 <code>aauth-supervisor.json</code>
 </td>
-              <td class="text-left" rowspan="1" colspan="1">IETF</td>
+              <td class="text-left" rowspan="1" colspan="1">OpenID Foundation AAuth Working Group - openid-specs-aauth@lists.openid.net</td>
               <td class="text-left" rowspan="1" colspan="1">This document, <a href="#ss-metadata" class="auto internal xref">Section 5</a>
 </td>
             </tr>
@@ -2729,84 +2683,34 @@ Signature-Key: sig=jwks_uri;id="https://ps.example";
 </div>
 </section>
 </div>
-<div id="implementation-status">
 <section id="section-19">
-      <h2 id="name-implementation-status">
-<a href="#section-19" class="section-number selfRef">19. </a><a href="#name-implementation-status" class="section-name selfRef">Implementation Status</a>
-      </h2>
-<p id="section-19-1"><em>Note: This section is to be removed before publishing as an RFC.</em><a href="#section-19-1" class="pilcrow">¶</a></p>
-<p id="section-19-2">Known implementations are listed at <a href="https://github.com/openid/aauth/blob/main/resources.md#implementations">https://github.com/openid/aauth/blob/main/resources.md#implementations</a>.<a href="#section-19-2" class="pilcrow">¶</a></p>
-</section>
-</div>
-<div id="document-history">
-<section id="section-20">
-      <h2 id="name-document-history">
-<a href="#section-20" class="section-number selfRef">20. </a><a href="#name-document-history" class="section-name selfRef">Document History</a>
-      </h2>
-<p id="section-20-1"><em>Note: This section is to be removed before publishing as an RFC.</em><a href="#section-20-1" class="pilcrow">¶</a></p>
-<ul class="compact">
-<li class="compact" id="section-20-2.1">
-          <p id="section-20-2.1.1"><strong>-00</strong>: Initial version. Supervisor metadata, connect, three endpoints, supervision decisions, events, replay, signed decisions.<a href="#section-20-2.1.1" class="pilcrow">¶</a></p>
-<ul class="compact">
-<li class="compact" id="section-20-2.1.2.1">An <code>auth_token</code> supervision request carries the R3 document or per-call proposal the PS fetched and verified, as <code>r3_document</code>. Issue #256.<a href="#section-20-2.1.2.1" class="pilcrow">¶</a>
-</li>
-            <li class="compact" id="section-20-2.1.2.2">A repeated supervision request under an answered <code>sdi</code> gets the same decision, signed for the repeated request, and the SS keeps the signed response it first gave as the record. A request under an answered <code>sdi</code> that differs from the one answered is rejected with <code>invalid_request</code>. Issue #258.<a href="#section-20-2.1.2.2" class="pilcrow">¶</a>
-</li>
-            <li class="compact" id="section-20-2.1.2.3">The PS retries a supervision request until it gets a terminal response or the SS becomes unavailable for that decision. Issue #280.<a href="#section-20-2.1.2.3" class="pilcrow">¶</a>
-</li>
-            <li class="compact" id="section-20-2.1.2.4">When the agent's request expires while the PS polls the SS, the act ends unanswered, and the PS reports <code>decision.resolved</code> with <code>answer</code> <code>abandoned</code> and <code>supervisor</code> <code>unavailable</code>. Issue #281.<a href="#section-20-2.1.2.4" class="pilcrow">¶</a>
-</li>
-            <li class="compact" id="section-20-2.1.2.5">
-              <code>revocation.received</code> <code>token_type</code> is <code>agent_token</code> or <code>resource_token</code>. Issue #283.<a href="#section-20-2.1.2.5" class="pilcrow">¶</a>
-</li>
-            <li class="compact" id="section-20-2.1.2.6">A PS that cannot convey a narrowed <code>scope</code> or <code>exp</code> to the AS treats the <code>allow</code> as an <code>ask</code>. Issue #284.<a href="#section-20-2.1.2.6" class="pilcrow">¶</a>
-</li>
-            <li class="compact" id="section-20-2.1.2.7">
-              <code>interaction.requested</code> is sent for an interaction request of any <code>type</code>. Issue #285.<a href="#section-20-2.1.2.7" class="pilcrow">¶</a>
-</li>
-            <li class="compact" id="section-20-2.1.2.8">Signed Decisions: the signature covers <code>signature-key</code>, as HTTP Signature Keys requires of a signed response that carries <code>Signature-Key</code>.<a href="#section-20-2.1.2.8" class="pilcrow">¶</a>
-</li>
-            <li class="compact" id="section-20-2.1.2.9">A <code>deny</code> becomes the AAuth Protocol's <code>403</code> <code>denied</code> for a mission proposal, update, or completion and for a person token or auth token request, with the <code>reason</code> as the error's <code>detail</code>. A <code>deny</code> for an update leaves the mission active.<a href="#section-20-2.1.2.9" class="pilcrow">¶</a>
-</li>
-            <li class="compact" id="section-20-2.1.2.10">Replay and Recovery: on a routing change the PS sends the new SS only what it holds authoritatively, <code>agent.bound</code>, each active mission's <code>action: approved</code>, and the issued events for outstanding tokens, and no longer replays log entries. The SS's own state, including its decisions, the person's <code>apply</code> choices, and what it learned from an R3 <code>result</code>, moves from SS to SS by a mechanism outside this document, and an SS SHOULD offer export and import. Issues #257, #282.<a href="#section-20-2.1.2.10" class="pilcrow">¶</a>
-</li>
-            <li class="compact" id="section-20-2.1.2.11">A <code>deny</code>'s Markdown <code>reason</code> reaches the agent unchanged as the <code>detail</code> of the <code>denied</code> error, which the AAuth Protocol makes a Markdown string.<a href="#section-20-2.1.2.11" class="pilcrow">¶</a>
-</li>
-            <li class="compact" id="section-20-2.1.2.12">Implementation Status points to the list of known implementations in the OpenID AAuth repository. Issue #265.<a href="#section-20-2.1.2.12" class="pilcrow">¶</a>
-</li>
-          </ul>
-</li>
-      </ul>
-</section>
-</div>
-<div id="acknowledgments">
-<section id="section-21">
-      <h2 id="name-acknowledgments">
-<a href="#section-21" class="section-number selfRef">21. </a><a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
-      </h2>
-<p id="section-21-1">TBD.<a href="#section-21-1" class="pilcrow">¶</a></p>
-</section>
-</div>
-<section id="section-22">
       <h2 id="name-references">
-<a href="#section-22" class="section-number selfRef">22. </a><a href="#name-references" class="section-name selfRef">References</a>
+<a href="#section-19" class="section-number selfRef">19. </a><a href="#name-references" class="section-name selfRef">References</a>
       </h2>
-<section id="section-22.1">
+<section id="section-19.1">
         <h3 id="name-normative-references">
-<a href="#section-22.1" class="section-number selfRef">22.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+<a href="#section-19.1" class="section-number selfRef">19.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
 <dl class="references">
-<dt id="I-D.hardt-httpbis-signature-key">[I-D.hardt-httpbis-signature-key]</dt>
+<dt id="AAuth.Protocol">[AAuth.Protocol]</dt>
         <dd>
-<span class="refAuthor">Hardt, D.</span> and <span class="refAuthor">T. Meunier</span>, <span class="refTitle">"HTTP Signature Keys"</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-httpbis-signature-key">https://datatracker.ietf.org/doc/draft-hardt-httpbis-signature-key</a>&gt;</span>. </dd>
+<span class="refAuthor">Hardt, D., Ed.</span>, <span class="refTitle">"AAuth Protocol 1.0"</span>, <span>&lt;<a href="https://openid.net/specs/aauth-protocol-1_0.html">https://openid.net/specs/aauth-protocol-1_0.html</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="I-D.hardt-oauth-aauth-protocol">[I-D.hardt-oauth-aauth-protocol]</dt>
+<dt id="OpenID.SignatureKeys">[OpenID.SignatureKeys]</dt>
         <dd>
-<span class="refAuthor">Hardt, D.</span>, <span class="refTitle">"AAuth Protocol"</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol">https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol</a>&gt;</span>. </dd>
+<span class="refAuthor">Hardt, D., Ed.</span> and <span class="refAuthor">T. Meunier</span>, <span class="refTitle">"OpenID Signature Keys 1.0"</span>, <span>&lt;<a href="https://openid.net/specs/openid-signature-keys-1_0.html">https://openid.net/specs/openid-signature-keys-1_0.html</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC2119">[RFC2119]</dt>
+        <dd>
+<span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc2119">https://www.rfc-editor.org/info/rfc2119</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC7240">[RFC7240]</dt>
         <dd>
 <span class="refAuthor">Snell, J.</span>, <span class="refTitle">"Prefer Header for HTTP"</span>, <span class="seriesInfo">RFC 7240</span>, <span class="seriesInfo">DOI 10.17487/RFC7240</span>, <time datetime="2014-06" class="refDate">June 2014</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc7240">https://www.rfc-editor.org/info/rfc7240</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8174">[RFC8174]</dt>
+        <dd>
+<span class="refAuthor">Leiba, B.</span>, <span class="refTitle">"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 8174</span>, <span class="seriesInfo">DOI 10.17487/RFC8174</span>, <time datetime="2017-05" class="refDate">May 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8174">https://www.rfc-editor.org/info/rfc8174</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC8615">[RFC8615]</dt>
         <dd>
@@ -2818,14 +2722,14 @@ Signature-Key: sig=jwks_uri;id="https://ps.example";
 <dd class="break"></dd>
 </dl>
 </section>
-<section id="section-22.2">
+<section id="section-19.2">
         <h3 id="name-informative-references">
-<a href="#section-22.2" class="section-number selfRef">22.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
+<a href="#section-19.2" class="section-number selfRef">19.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
-<dt id="I-D.hardt-aauth-r3">[I-D.hardt-aauth-r3]</dt>
+<dt id="AAuth.R3">[AAuth.R3]</dt>
       <dd>
-<span class="refAuthor">Hardt, D.</span>, <span class="refTitle">"AAuth Rich Resource Requests (R3)"</span>, <time datetime="2026" class="refDate">2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-aauth-r3">https://datatracker.ietf.org/doc/draft-hardt-aauth-r3</a>&gt;</span>. </dd>
+<span class="refAuthor">Hardt, D., Ed.</span>, <span class="refTitle">"AAuth Rich Resource Requests (R3) 1.0"</span>, <span>&lt;<a href="https://openid.net/specs/aauth-r3-1_0.html">https://openid.net/specs/aauth-r3-1_0.html</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
@@ -2901,13 +2805,56 @@ Signature-Key: sig=jwks_uri;id="https://ps.example";
 </div>
 </section>
 </div>
-<div id="authors-addresses">
+<div id="acknowledgments">
 <section id="appendix-B">
+      <h2 id="name-acknowledgments">
+<a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
+      </h2>
+<p id="appendix-B-1">TBD.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="notices">
+<section id="appendix-C">
+      <h2 id="name-notices">
+<a href="#appendix-C" class="section-number selfRef">Appendix C. </a><a href="#name-notices" class="section-name selfRef">Notices</a>
+      </h2>
+<p id="appendix-C-1">Copyright (c) 2026 The OpenID Foundation.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
+<p id="appendix-C-2">The OpenID Foundation (OIDF) grants to any Contributor, developer, implementer, or other interested party a non-exclusive, royalty free, worldwide copyright license to reproduce, prepare derivative works from, distribute, perform and display, this Implementers Draft, Final Specification, or Final Specification Incorporating Errata Corrections solely for the purposes of (i) developing specifications, and (ii) implementing Implementers Drafts, Final Specifications, and Final Specification Incorporating Errata Corrections based on such documents, provided that attribution be made to the OIDF as the source of the material, but that such attribution does not indicate an endorsement by the OIDF.<a href="#appendix-C-2" class="pilcrow">¶</a></p>
+<p id="appendix-C-3">The technology described in this specification was made available from contributions from various sources, including members of the OpenID Foundation and others. Although the OpenID Foundation has taken steps to help ensure that the technology is available for distribution, it takes no position regarding the validity or scope of any intellectual property or other rights that might be claimed to pertain to the implementation or use of the technology described in this specification or the extent to which any license under such rights might or might not be available; neither does it represent that it has made any independent effort to identify any such rights. The OpenID Foundation and the contributors to this specification make no (and hereby expressly disclaim any) warranties (express, implied, or otherwise), including implied warranties of merchantability, non-infringement, fitness for a particular purpose, or title, related to this specification, and the entire risk as to implementing this specification is assumed by the implementer. The OpenID Intellectual Property Rights policy (found at openid.net) requires contributors to offer a patent promise not to assert certain patent claims against other contributors and against implementers. OpenID invites any interested party to bring to its attention any copyrights, patents, patent applications, or other proprietary rights that may cover technology that may be required to practice this specification.<a href="#appendix-C-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="document-history">
+<section id="appendix-D">
+      <h2 id="name-document-history">
+<a href="#appendix-D" class="section-number selfRef">Appendix D. </a><a href="#name-document-history" class="section-name selfRef">Document History</a>
+      </h2>
+<p id="appendix-D-1">[[ To be removed from the final specification ]]<a href="#appendix-D-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="appendix-D-2.1">
+          <p id="appendix-D-2.1.1">-00<a href="#appendix-D-2.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="appendix-D-2.1.2.1">Contributed to the OpenID Foundation AAuth Working Group as AAuth Supervision 1.0, from the draft-hardt-aauth-supervision editor's copy, which was not submitted to the IETF.<a href="#appendix-D-2.1.2.1" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="appendix-D-2.1.2.2">Citations of the other AAuth drafts and of HTTP Signature Keys point at the OpenID Foundation specifications.<a href="#appendix-D-2.1.2.2" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="appendix-D-2.1.2.3">The BCP 14 key words paragraph is written out; it rendered as literal <code>{::boilerplate bcp14-tagged}</code> markup.<a href="#appendix-D-2.1.2.3" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="appendix-D-2.1.2.4">Removed Implementation Status. Known implementations are listed at <a href="https://github.com/openid/aauth/blob/main/resources.md#implementations">https://github.com/openid/aauth/blob/main/resources.md#implementations</a>.<a href="#appendix-D-2.1.2.4" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="appendix-D-2.1.2.5">The OpenID Foundation AAuth Working Group is the change controller for the IANA registrations.<a href="#appendix-D-2.1.2.5" class="pilcrow">¶</a>
+</li>
+          </ul>
+</li>
+      </ul>
+</section>
+</div>
+<div id="authors-addresses">
+<section id="appendix-E">
       <h2 id="name-authors-address">
 <a href="#name-authors-address" class="section-name selfRef">Author's Address</a>
       </h2>
 <address class="vcard">
-        <div dir="auto" class="left"><span class="fn nameRole">Dick Hardt</span></div>
+        <div dir="auto" class="left"><span class="fn nameRole">Dick Hardt (<span class="role">editor</span>)</span></div>
 <div dir="auto" class="left"><span class="org">Hellō</span></div>
 <div class="email">
 <span>Email:</span>

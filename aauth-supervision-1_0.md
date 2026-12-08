@@ -44,6 +44,15 @@ organization = "Hellō"
   </front>
 </reference>
 
+<reference anchor="AAuth.Budgets" target="https://openid.net/specs/aauth-budgets-1_0.html">
+  <front>
+    <title>AAuth Budgets 1.0</title>
+    <author initials="D." surname="Hardt" fullname="Dick Hardt" role="editor">
+      <organization>Hellō</organization>
+    </author>
+  </front>
+</reference>
+
 <reference anchor="AAuth.R3" target="https://openid.net/specs/aauth-r3-1_0.html">
   <front>
     <title>AAuth Rich Resource Requests (R3) 1.0</title>
@@ -290,6 +299,17 @@ The response MUST echo the request's `sdi`. The PS MUST verify it matches.
 
 The SS applies whatever reach the person has given earlier answers (#apply). The PS applies none: with an SS configured, every act goes to the SS, and the PS never answers from its own record (#why-ps-never-decides).
 
+## Limits of an Allow {#allow-limits}
+
+An `allow` takes effect only within limits that nothing the agent wrote can change. After the SS answers, and whatever its answer was based on, the PS checks that:
+
+- a `scope` in the `allow` is a subset of the scope the resource token requested, and an `exp` is no later than the PS would otherwise issue;
+- for a mission proposal, `approved_tools` names only tools the proposal named, and `approved_resources` only resources it named, with no wider description of either;
+- the act stays within the access the resource token and any R3 document ([@?AAuth.R3]) describe: the resource, the scope, the operations, and any budget the resource attached;
+- the act stays within limits the person set that the PS holds as its own state, such as the spending ceiling of [@?AAuth.Budgets].
+
+When an `allow` fails one of these checks, the PS treats it as an `ask` and puts the act to the person, as it does when it cannot convey a narrowed `scope` or `exp` (#ss-auth-token), and records which limit the `allow` exceeded. These checks do not depend on the SS detecting manipulation, and they do not make the PS a decision-maker (#why-ps-never-decides).
+
 ## Deferred Decisions {#deferred-decisions}
 
 An SS that cannot answer within the PS's wait returns a `202 Accepted` deferred response ([@!AAuth.Protocol], Deferred Responses) with `Location` and `Retry-After`. The PS polls the pending URL with a signed GET, signing under the same identity that made the request, and sends no body. The SS MUST verify that identity and MUST answer `unknown_pending` (#errors) to a poll from any other. The terminal response is the decision, and is signed when the SS signs (#signed-decisions).
@@ -317,6 +337,8 @@ Content-Type: application/json
 }
 ```
  The PS relays the question to the agent on its own pending URL, and relays the agent's answer back by a signed POST to the SS's pending URL with an `action` of `clarification_response` or `updated_request`, or a signed DELETE when the agent cancels, per Agent Response to Clarification in that document. The SS then answers with a decision, or with a further clarification within the round limit the PS enforces.
+
+The rounds an SS asks count toward the limits of [@!AAuth.Protocol], Clarification Limits, together with any the person asked, and the same maximum length applies to each answer the PS relays. The PS records each question and answer under the `sdi`, and in the mission log when the act belongs to a mission, so the person can read every round. A PS that has relayed as many rounds as the limit allows answers the next `clarify` by treating it as an `ask`.
 
 Clarification is the SS speaking to the agent through the PS. It is never the SS speaking to the person; that is `ask`.
 
@@ -660,6 +682,29 @@ An SS decides, on the person's behalf, what every agent routed to it may do. A c
 
 The SS cannot act; it can only answer. It issues no tokens, reaches no resource, and calls no one (#why-ss-never-calls). Everything it allows is issued by the PS, bounded by what the agent asked for, and revocable at the PS by the parties the AAuth Protocol names.
 
+## Agent-Asserted Members {#agent-asserted-members}
+
+A supervision request carries members of three origins. The PS wrote some, a resource or the agent's provider signed others, and the agent wrote the rest:
+
+| Origin | Members |
+|---|---|
+| PS | `sdi`, `iat`, `sub`, `agent`, `mission_s256`, `act` |
+| Resource or agent provider, signed | `agent_token`, `resource_token`, `presented_token`, `upstream_token`, `subagent_token`, `r3_document` |
+| Agent | `justification`; for a mission proposal, `description`, `tools`, and `resources`; for an update, `description`; for a completion, `summary`; for a permission, `action`, `description`, and `parameters`; every clarification answer |
+
+A mission `description` keeps its origin after the person approves it. The person approved what it asks for, not every sentence in it.
+
+Agent-asserted members can carry text that other parties planted in what the agent read ([@!AAuth.Protocol], Agent-Asserted Content and Automated Supervisors). An SS that decides with a language model, or with any system that can follow instructions found in its input:
+
+- MUST present agent-asserted members to that system as quoted data, labelled with their origin and kept apart from the SS's instructions and from the person's policy;
+- MUST NOT act on instructions found in agent-asserted members;
+- MUST NOT `allow` on agent-asserted members alone where resource-asserted content covering the act is available ([@!AAuth.Protocol], Consent Presentation), and SHOULD answer `ask` when the two disagree;
+- SHOULD attribute to the agent any agent-asserted text it repeats in an `ask` `summary` or a `deny` `reason`, since the PS presents those as the supervisor's own words.
+
+An SS cannot detect every injected instruction, and nothing in this document depends on it doing so. What a manipulated SS can allow is bounded by (#allow-limits).
+
+For a permission request, every member that describes the act is agent-asserted, since no resource takes part. An SS that cannot evaluate such a request without relying on the agent's description SHOULD answer `ask` for an act that cannot be undone.
+
 ## Forwarded Tokens
 
 Supervision requests carry the agent token, the resource token, and the presented token as the agent sent them. Each is bound to the agent's key by its `cnf` and is of no use to a holder without that key. An SS learns from them; it cannot present them. Events name issued tokens by `jti` only.
@@ -707,6 +752,8 @@ This specification registers the following well-known URI per [@!RFC8615]:
 ## Why the PS Never Decides {#why-ps-never-decides}
 
 A PS that applied some of the person's standing decisions itself and forwarded the rest would hold part of the person's policy, and the SS the other part. The person could then not change their supervisor without losing what the PS held, and neither party would have the full record of how a decision was reached. Routing every act to the SS keeps the policy in one place, and makes the PS what the protocol wants it to be: the party that verifies, issues, and records, with no judgment of its own. The reach of an answer (#apply) is therefore delivered to the SS and applied there, and a person with no SS gets none. When the person changes supervisor, that policy moves from the old SS to the new one, not through the PS (#replay).
+
+Checking an `allow` against its limits (#allow-limits) is not deciding. The PS does not judge whether the act is reasonable. It checks the answer against limits the resource and the person set, applies them the same way whatever SS is configured, and keeps them when the person changes supervisor. A ceiling held only by the SS would sit with the party that agent-written text reaches, and a manipulated SS could exceed it.
 
 ## Why Three Endpoints {#why-three-endpoints}
 
